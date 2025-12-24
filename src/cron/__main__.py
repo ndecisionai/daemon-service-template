@@ -3,8 +3,8 @@ from pathlib import Path
 
 from src.cron.worker import logger, scheduler
 
-project_root = Path(__file__).parent.parent.parent
-sys.path.insert(0, str(project_root))
+ROOT = Path(sys.path[0]).resolve()
+sys.path.insert(0, str(ROOT))
 
 
 def main():
