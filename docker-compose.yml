@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    command: gunicorn -b 0.0.0.0:8000 src.api.app:app
+    ports:
+      - ${PORT}:8000
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+
+  cron:
+    build: .
+    command: python -m src.cron
+    environment:
+      - CRON_INTERVAL_SECONDS=60
+    volumes:
+      - ./:/app
+      - ./data:/app/data
