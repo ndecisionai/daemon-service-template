@@ -7,6 +7,12 @@ services:
     volumes:
       - ./:/app
       - ./data:/app/data
+    develop:
+      watch:
+        - path: ./src/api
+          action: rebuild
+        - path: ./src/services
+          action: rebuild
 
   cron:
     build: .
@@ -16,3 +22,9 @@ services:
     volumes:
       - ./:/app
       - ./data:/app/data
+    develop:
+      watch:
+        - path: ./src/cron
+          action: rebuild
+        - path: ./src/services
+          action: rebuild
